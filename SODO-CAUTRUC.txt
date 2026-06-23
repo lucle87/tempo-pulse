@@ -1,0 +1,42 @@
+==========================================
+  SO DO CAU TRUC - DU AN tempo-pulse
+==========================================
+
+tempo-pulse/
+|
+|-- app/
+|   |-- api/
+|   |   `-- onchain/
+|   |       `-- route.ts          <- endpoint doc on-chain (gate MPP 402)
+|   |-- openapi.json/             <- THU MUC, ben trong co route.ts
+|   |   `-- route.ts
+|   |-- llms.txt/                 <- THU MUC, ben trong co route.ts
+|   |   `-- route.ts
+|   |-- icon.svg
+|   |-- layout.tsx
+|   `-- page.tsx
+|
+|-- lib/
+|   |-- config.ts                 <- mang, gia, token, vi nhan
+|   `-- onchain.ts                <- doc RPC Tempo bang viem
+|
+|-- package.json
+|-- tsconfig.json
+|-- next.config.js
+|-- .env.example
+|-- .gitignore
+`-- README.md
+
+LUU Y: 3 file ten route.ts o 3 noi (onchain, openapi.json, llms.txt).
+"openapi.json" va "llms.txt" la THU MUC.
+
+CHAY:
+  npm install
+  copy .env.example .env   (dien RECIPIENT_ADDRESS ca 2 dong)
+  npm run dev
+KIEM TRA:
+  http://localhost:3000/openapi.json  -> JSON
+  http://localhost:3000/llms.txt      -> text
+  Test (preview): them PREVIEW_KEY vao .env, restart, roi:
+  curl.exe -X POST "http://localhost:3000/api/onchain?preview=KEY" -H "Content-Type: application/json" -d "{\"address\":\"0x...\"}"
+==========================================
