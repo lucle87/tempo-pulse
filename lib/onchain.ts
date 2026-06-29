@@ -15,7 +15,7 @@ const ERC20_ABI = [
 
 function client() {
   return createPublicClient({
-    transport: http(active.rpcHttp),
+    transport: http(active.rpcHttp, { timeout: 6000, retryCount: 1, retryDelay: 300 }),
   });
 }
 

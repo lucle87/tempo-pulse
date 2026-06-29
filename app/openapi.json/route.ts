@@ -29,6 +29,16 @@ export async function GET() {
           operationId: "getTempoOnchainData",
           summary: "Tempo on-chain lookup - balances, token info, tx count",
           tags: ["data", "blockchain", "tempo", "onchain", "wallet", "token"],
+          "x-agent-guidance": {
+            whenToUse:
+              'Use when an agent needs on-chain data for an address on the Tempo blockchain: wallet balances (USDT0, USDC.e) and tx count, or token name/symbol/decimals/supply. For checking a counterparty or verifying a token before acting on Tempo.',
+            input:
+              'POST JSON: { address (wallet or TIP-20/ERC-20 token contract on Tempo, 0x...) }.',
+            output:
+              "type ('wallet'|'token'), balances[] or token metadata, txCount, and an explorer link.",
+            paymentFlow:
+              'First call returns HTTP 402 with a Tempo MPP challenge. Pay with mppx (USDC.e on Tempo), then retry the same request to get 200.',
+          },
           "x-payment-info": {
             price: { mode: "fixed", amount: PRICE, currency: "USD" },
             protocols: [{ mpp: {} }],
